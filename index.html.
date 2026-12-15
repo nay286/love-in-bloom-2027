@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love in Bloom | 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+html {
+ scroll-behavior: smooth;
+}
+
+body {
+ margin: 0;
+ background: #f8f2e6;
+ color: #72553c;
+ font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+button, input, select, textarea {
+ font: inherit;
+}
+
+button {
+ cursor: pointer;
+}
+
+.script {
+ font-family: 'Great Vibes', cursive;
+ font-weight: 400;
+}
+
+.eyebrow {
+ font-family: Montserrat, sans-serif;
+ font-size: 10px;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ line-height: 2;
+}
+
+#opening {
+ position: fixed;
+ inset: 0;
+ z-index: 100;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ text-align: center;
+ padding: 25px;
+ background: radial-gradient(
+ ellipse at 25% 20%,
+ #fff8ed,
+ #e5c9b4 55%,
+ #b89579
+ );
+ transition: opacity 1.2s, visibility 1.2s;
+}
+
+#opening.hidden {
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+}
+
+.envelope {
+ position: relative;
+ width: min(340px, 85vw);
+ height: 225px;
+ margin: 40px auto;
+ background: linear-gradient(135deg,#e9d4bc,#c8a78b);
+ box-shadow: 0 20px 45px #674a4140;
+ border: 1px solid #bda184;
+ perspective: 1000px;
+}
+
+.letter {
+ position: absolute;
+ inset: 12px 20px;
+ background: #fff9ef;
+ border: 3px double #b89a56;
+ padding: 25px;
+ transition: transform 1s;
+}
+
+.letter span {
+ font-size: 35px;
+}
+
+.fold {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(150deg,#ead3bd,#c9a88b);
+ clip-path: polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+}
+
+.flap {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(145deg,#f1dfca,#c6a487);
+ clip-path: polygon(0 0,100% 0,50% 65%);
+ transform-origin: top;
+ transition: transform .8s;
+}
+
+.ribbon {
+ position: absolute;
+ top: 0;
+ bottom: 0;
+ left: 43%;
+ width: 14%;
+ background: linear-gradient(
+ 90deg,#ad7774,#e4b7b0,#c38c86,#e4b7b0
+ );
+ opacity: .9;
+ transition: opacity .5s;
+}
+
+.seal {
+ position: absolute;
+ top: 48%;
+ left: 50%;
+ transform: translate(-50%,-50%);
+ width: 70px;
+ height: 70px;
+ border-radius: 50%;
+ border: 4px double #f3dc9e;
+ background: radial-gradient(
+ circle at 30% 25%,#f1d69a,#b18a42 65%,#87632f
+ );
+ color: #fff4d5;
+ font-family: 'Great Vibes',cursive;
+ font-size: 33px;
+ box-shadow: 0 5px 12px #63492f66;
+}
+
+.envelope.open .flap {
+ transform: rotateX(180deg);
+}
+
+.envelope.open .seal,
+.envelope.open .ribbon {
+ opacity: 0;
+}
+
+.envelope.open .letter {
+ transform: translateY(-85px);
+}
+
+.open-title {
+ font-size: 52px;
+ margin: 0;
+}
+
+.hint {
+ font-family: Montserrat,sans-serif;
+ font-size: 11px;
+ letter-spacing: 2px;
+}
+
+header {
+ padding: 22px;
+ text-align: center;
+ border-bottom: 1px solid #c8ad80;
+ background: #fff9ef;
+}
+
+header .script {
+ font-size: 36px;
+}
+
+nav {
+ display: flex;
+ justify-content: center;
+ gap: 24px;
+ margin-top: 12px;
+}
+
+nav a {
+ font-family: Montserrat,sans-serif;
+ font-size: 10px;
+ letter-spacing: 1px;
+ text-decoration: none;
+ color: #72553c;
+}
+
+.hero {
+ padding: 22px 12px 35px;
+ background: linear-gradient(
+ 135deg,#ddc5af,#f8f0e4,#d4b6a0
+ );
+ text-align: center;
+}
+
+.invitation {
+ display: block;
+ width: 100%;
+ max-width: 550px;
+ height: auto;
+ margin: auto;
+ box-shadow: 0 12px 35px #684a3833;
+}
+
+.gold-button {
+ display: inline-block;
+ padding: 16px 28px;
+ margin-top: 20px;
+ background: linear-gradient(
+ 135deg,#bca06a,#98723c
+ );
+ color: white;
+ border: 1px solid #cbb07a;
+ text-decoration: none;
+ font-family: Montserrat,sans-serif;
+ font-size: 11px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+}
+
+.draft-note {
+ font-size: 13px;
+ margin: 15px auto 0;
+}
+
+section {
+ padding: 55px 22px;
+ text-align: center;
+}
+
+h2 {
+ font-size: 43px;
+ font-weight: 500;
+ margin: 12px 0;
+}
+
+p {
+ font-size: 19px;
+ line-height: 1.7;
+}
+
+.ornament {
+ color: #b89a56;
+ font-size: 24px;
+ letter-spacing: 5px;
+ margin: 18px 0;
+}
+
+.countdown-section {
+ background: #e8d6c7;
+ border-top: 1px solid #c8ad80;
+ border-bottom: 1px solid #c8ad80;
+}
+
+.countdown {
+ display: flex;
+ justify-content: center;
+ gap: 12px;
+ max-width: 500px;
+ margin: 25px auto 0;
+}
+
+.time {
+ flex: 1;
+ padding: 10px 3px;
+ border-right: 1px solid #c7aa80;
+}
+
+.time:last-child {
+ border: 0;
+}
+
+.time strong {
+ display: block;
+ font-size: 40px;
+ font-weight: 500;
+ color: #927044;
+}
+
+.time span {
+ font-family: Montserrat,sans-serif;
+ font-size: 9px;
+ letter-spacing: 1px;
+}
+
+.message {
+ max-width: 650px;
+ margin: auto;
+}
+
+.message .script {
+ font-size: 38px;
+}
+
+.details {
+ background: #eee0d3;
+}
+
+.detail-card {
+ max-width: 480px;
+ margin: auto;
+ padding: 30px 18px;
+ border: 3px double #b89a56;
+ background: #fff9ef;
+}
+
+.palette {
+ display: flex;
+ justify-content: center;
+ gap: 12px;
+ margin: 25px 0;
+}
+
+.swatch {
+ width: 35px;
+ height: 35px;
+ border-radius: 50%;
+ border: 2px solid white;
+ box-shadow: 0 0 0 1px #b89a56;
+}
+
+.rsvp {
+ background: linear-gradient(
+ 135deg,#e2c8bd,#f4e6d8,#d7b6a6
+ );
+}
+
+form {
+ max-width: 480px;
+ margin: 25px auto;
+ padding: 30px 22px;
+ text-align: left;
+ background: #fff9ef;
+ border: 3px double #b89a56;
+ box-shadow: 0 8px 25px #785c4020;
+}
+
+label {
+ display: block;
+ margin: 18px 0 8px;
+ font-size: 17px;
+}
+
+input,select,textarea {
+ width: 100%;
+ padding: 13px;
+ background: #fffdf8;
+ color: #72553c;
+ border: 1px solid #cdb89a;
+ border-radius: 0;
+ font-size: 16px;
+}
+
+textarea {
+ min-height: 85px;
+}
+
+form button {
+ width: 100%;
+}
+
+#confirmation {
+ display: none;
+ max-width: 480px;
+ margin: auto;
+ padding: 30px;
+ background: #fff9ef;
+ border: 3px double #b89a56;
+}
+
+footer {
+ background: #705344;
+ color: #f8f2e6;
+ text-align: center;
+ padding: 40px 20px;
+}
+
+footer .script {
+ font-size: 45px;
+ color: #ead3a5;
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  transition: none !important;
+  scroll-behavior: auto !important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+ <div class="eyebrow">
+  You are cordially invited
+ </div>
+
+ <div class="envelope" id="envelope">
+  <div class="letter">
+   <span class="script">Love in Bloom</span>
+  </div>
+  <div class="fold"></div>
+  <div class="flap"></div>
+  <div class="ribbon"></div>
+  <button class="seal" onclick="openInvite()"
+   aria-label="Open your invitation">LB</button>
+ </div>
+
+ <h1 class="script open-title">With Love</h1>
+ <p class="hint">TAP THE GOLDEN SEAL</p>
+</div>
+
+<header>
+ <div class="script">Love in Bloom</div>
+ <nav>
+  <a href="#invitation">INVITATION</a>
+  <a href="#details">DETAILS</a>
+  <a href="#rsvp">RSVP</a>
+ </nav>
+</header>
+
+<main>
+
+<div class="hero" id="invitation">
+ <img class="invitation"
+ src="invitation.png"
+ alt="Love in Bloom, the first annual Mother's Day celebration, Saturday May 8, 2027, Brooklyn, New York. Event details are provisional.">
+
+ <p class="draft-note">
+  Preliminary invitation · Final details coming soon
+ </p>
+
+ <a class="gold-button" href="#rsvp">
+  Kindly RSVP
+ </a>
+</div>
+
+<section class="countdown-section">
+ <div class="eyebrow">Until we celebrate together</div>
+
+ <h2 class="script">Counting the Days</h2>
+
+ <div class="countdown">
+  <div class="time">
+   <strong id="days">0</strong>
+   <span>DAYS</span>
+  </div>
+  <div class="time">
+   <strong id="hours">0</strong>
+   <span>HOURS</span>
+  </div>
+  <div class="time">
+   <strong id="minutes">0</strong>
+   <span>MINUTES</span>
+  </div>
+  <div class="time">
+   <strong id="seconds">0</strong>
+   <span>SECONDS</span>
+  </div>
+ </div>
+</section>
+
+<section class="message">
+ <div class="eyebrow">A message from your host</div>
+
+ <h2 class="script">From the Heart</h2>
+
+ <div class="ornament">──── ♡ ────</div>
+
+ <p>
+  Some of life's most beautiful memories
+  are made when we come together.
+ </p>
+
+ <p>
+  It is with great love and excitement that
+  I invite you to the first annual Love in Bloom
+  Mother's Day Celebration.
+ </p>
+
+ <p>
+  An evening dedicated to the extraordinary
+  women who have filled our lives with love,
+  strength, guidance and warmth.
+ </p>
+
+ <p>
+  Join us as we celebrate motherhood,
+  family and the beginning of a beautiful
+  new tradition.
+ </p>
+
+ <p>
+  Your presence would mean more than
+  words could ever express.
+ </p>
+
+ <div class="script">With love, your host.</div>
+</section>
+
+<section class="details" id="details">
+ <div class="detail-card">
+  <div class="eyebrow">Save the date</div>
+
+  <h2 class="script">The Celebration</h2>
+
+  <div class="ornament">♡</div>
+
+  <h3>Saturday, May 8, 2027</h3>
+
+  <p>
+   Brooklyn, New York<br>
+   Venue and final hours to be announced.
+  </p>
+
+  <div class="ornament">──────</div>
+
+  <div class="eyebrow">Proposed dress code</div>
+
+  <h2>Garden Elegance</h2>
+
+  <p>
+   Elegant, sophisticated and inspired
+   by the beauty of spring.
+  </p>
+
+  <div class="palette">
+   <div class="swatch" style="background:#F8F2E6"></div>
+   <div class="swatch" style="background:#DCC6A4"></div>
+   <div class="swatch" style="background:#D4A7A5"></div>
+   <div class="swatch" style="background:#A2AD97"></div>
+   <div class="swatch" style="background:#B89A56"></div>
+  </div>
+
+  <p style="font-size:15px">
+   Ivory · Champagne · Dusty Blush<br>
+   Sage · Gold
+  </p>
+
+  <p style="font-size:14px">
+   Color inspiration for your evening attire.
+  </p>
+ </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+ <div class="eyebrow">Your presence is our pleasure</div>
+
+ <h2 class="script" style="font-size:60px">
+  Kindly RSVP
+ </h2>
+
+ <p>Proposed deadline: April 10, 2027</p>
+
+ <form id="rsvpForm">
+
+  <label for="name">Your full name</label>
+  <input id="name" name="name"
+   placeholder="First and last name" required>
+
+  <label for="attendance">Will you be joining us?</label>
+  <select id="attendance" name="attendance" required>
+   <option value="">Please select</option>
+   <option value="yes">Joyfully accepts</option>
+   <option value="no">Regretfully declines</option>
+  </select>
+
+  <div id="guestFields">
+
+   <label for="adults">
+    Number of adults, including yourself
+   </label>
+   <input id="adults" name="adults"
+    type="number" min="0" max="75" value="1">
+
+   <label for="children">Number of children</label>
+   <input id="children" name="children"
+    type="number" min="0" max="75" value="0">
+
+   <label for="guests">Names of accompanying guests</label>
+   <textarea id="guests" name="guests"></textarea>
+
+   <label for="mothers">
+    Names of attending mothers and mother figures
+   </label>
+   <textarea id="mothers" name="mothers"></textarea>
+
+   <label for="allergies">
+    Food allergies or dietary restrictions
+   </label>
+   <textarea id="allergies" name="allergies"></textarea>
+
+  </div>
+
+  <label for="message">A message for your host (optional)</label>
+  <textarea id="message" name="message"></textarea>
+
+  <button type="submit" class="gold-button">
+   Preview RSVP
+  </button>
+
+  <p style="font-size:13px;text-align:center">
+   Draft website. RSVP responses are not yet
+   collected or submitted.
+  </p>
+
+ </form>
+
+ <div id="confirmation" role="status">
+  <h2 class="script">Thank You!</h2>
+  <p id="confirmationText"></p>
+  <button class="gold-button" onclick="editRSVP()">
+   Edit Response
+  </button>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ <div class="script">Love in Bloom</div>
+
+ <p>Where love grows through generations.</p>
+
+ <div class="eyebrow">Established 2027</div>
+
+ <button class="gold-button" onclick="replayInvite()">
+  Replay Invitation
+ </button>
+</footer>
+
+<script>
+
+document.body.style.overflow = 'hidden';
+
+function openInvite() {
+ document.getElementById('envelope')
+  .classList.add('open');
+
+ setTimeout(function() {
+  document.getElementById('opening')
+   .classList.add('hidden');
+  document.body.style.overflow = '';
+ }, 1000);
+}
+
+function replayInvite() {
+ window.scrollTo(0,0);
+
+ document.getElementById('envelope')
+  .classList.remove('open');
+
+ document.getElementById('opening')
+  .classList.remove('hidden');
+
+ document.body.style.overflow = 'hidden';
+}
+
+const eventDate = new Date(
+ '2027-05-08T00:00:00-04:00'
+).getTime();
+
+function countdown() {
+ const distance = Math.max(
+  0, eventDate - Date.now()
+ );
+
+ document.getElementById('days').textContent =
+  Math.floor(distance / 86400000);
+
+ document.getElementById('hours').textContent =
+  Math.floor(distance / 3600000) % 24;
+
+ document.getElementById('minutes').textContent =
+  Math.floor(distance / 60000) % 60;
+
+ document.getElementById('seconds').textContent =
+  Math.floor(distance / 1000) % 60;
+}
+
+countdown();
+setInterval(countdown,1000);
+
+document.getElementById('attendance')
+ .addEventListener('change',function() {
+  document.getElementById('guestFields')
+   .style.display =
+   this.value === 'no' ? 'none' : 'block';
+ });
+
+document.getElementById('rsvpForm')
+ .addEventListener('submit',function(e) {
+
+  e.preventDefault();
+
+  const name =
+   document.getElementById('name').value;
+
+  document.getElementById('confirmationText')
+   .textContent =
+   'Thank you, ' + name +
+   '! Your RSVP preview is complete. No response has been sent or saved.';
+
+  this.style.display = 'none';
+
+  document.getElementById('confirmation')
+   .style.display = 'block';
+ });
+
+function editRSVP() {
+ document.getElementById('confirmation')
+  .style.display = 'none';
+
+ document.getElementById('rsvpForm')
+  .style.display = 'block';
+}
+
+</script>
+
+</body>
+</html>
